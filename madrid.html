@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NYCE X — 5th División Madrid Deal Structure</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Oswald:wght@200;300;400&family=DM+Sans:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c5a455;--gold-dim:rgba(197,164,85,.12);--gold-border:rgba(197,164,85,.25);--bg:#050505;--fg:#fff;--dim:rgba(255,255,255,.35);--dim2:rgba(255,255,255,.08);--dim3:rgba(255,255,255,.04);--green:#4ade80;--green-dim:rgba(74,222,128,.08);--green-border:rgba(74,222,128,.2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+.page{max-width:660px;margin:0 auto;padding:3rem 2rem 4rem}
+.header{text-align:center;margin-bottom:2.5rem}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.8rem;letter-spacing:.35em;margin-right:-.35em}
+.logo-sub{font-family:'Oswald',sans-serif;font-weight:200;font-size:.5rem;letter-spacing:.5em;text-transform:uppercase;color:var(--dim);margin-top:.5rem}
+.header-line{width:30px;height:1px;background:var(--gold);margin:1.2rem auto 0;opacity:.4}
+.doc-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;letter-spacing:.05em;margin-top:1.2rem}
+.doc-sub{font-family:'Space Mono',monospace;font-size:.38rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-top:.5rem}
+.section-label{font-family:'Space Mono',monospace;font-size:.42rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:.6;margin-bottom:.3rem}
+.section-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:.04em;margin-bottom:.4rem}
+.section-desc{font-size:.75rem;color:var(--dim);line-height:1.7;margin-bottom:.5rem}
+.tbl{width:100%;margin-top:1rem;border-collapse:collapse}
+.tbl th{font-family:'Space Mono',monospace;font-size:.4rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);text-align:left;padding:.6rem 0;border-bottom:1px solid var(--dim2);font-weight:400}
+.tbl th:last-child{text-align:right}
+.tbl td{font-size:.78rem;padding:.55rem 0;border-bottom:1px solid var(--dim3);color:rgba(255,255,255,.7);vertical-align:top}
+.tbl td:last-child{text-align:right;font-family:'Space Mono',monospace;font-size:.72rem}
+.tbl tr.highlight td{color:var(--fg);font-weight:500}
+.tbl tr.gold-row td{color:var(--gold);font-weight:500}
+.tbl tr.green-row td{color:var(--green);font-weight:500}
+.tbl tr.dim-row td{color:rgba(255,255,255,.25);font-size:.7rem;border-bottom:none}
+.tbl tr.spacer td{border:none;padding:.3rem 0}
+.tbl tr.section-break td{border-bottom:1px solid var(--dim2);padding-top:1rem;font-family:'Space Mono',monospace;font-size:.4rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:1.5rem}
+.metric{border:1px solid var(--dim2);padding:1rem 1.2rem}
+.metric.gold-metric{border-color:var(--gold-border);background:var(--gold-dim)}
+.metric.green-metric{border-color:var(--green-border);background:var(--green-dim)}
+.metric-label{font-family:'Space Mono',monospace;font-size:.38rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-bottom:.4rem}
+.metric-value{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:.02em}
+.metric.gold-metric .metric-value{color:var(--gold)}
+.metric.green-metric .metric-value{color:var(--green)}
+.metric-note{font-size:.6rem;color:var(--dim);margin-top:.3rem;line-height:1.4}
+.bottom-line{border:1px solid var(--green-border);background:var(--green-dim);padding:1.5rem 1.8rem;margin-top:1.5rem}
+.bottom-line .bl-label{font-family:'Space Mono',monospace;font-size:.42rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin-bottom:.6rem}
+.bottom-line .bl-text{font-size:.78rem;color:rgba(255,255,255,.6);line-height:1.8}
+.bottom-line .bl-text strong{color:var(--fg);font-weight:500}
+.arb-box{border:1px solid var(--gold-border);background:var(--gold-dim);padding:1.5rem 1.8rem;margin-top:1.5rem}
+.arb-box .arb-label{font-family:'Space Mono',monospace;font-size:.42rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
+.arb-box .arb-text{font-size:.75rem;color:rgba(255,255,255,.55);line-height:1.8}
+.arb-box .arb-text strong{color:var(--fg);font-weight:500}
+.note-box{border:1px solid var(--dim2);background:var(--dim3);padding:1.2rem 1.5rem;margin-top:1.5rem}
+.note-box .note-label{font-family:'Space Mono',monospace;font-size:.38rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-bottom:.5rem}
+.note-box .note-text{font-size:.7rem;color:rgba(255,255,255,.4);line-height:1.7}
+.note-box .note-text strong{color:rgba(255,255,255,.6);font-weight:500}
+.divider{height:1px;background:var(--dim2);margin:2.5rem 0;position:relative}
+.divider::after{content:'◆';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--bg);padding:0 1rem;color:var(--gold);font-size:.6rem;opacity:.3}
+.footer{text-align:center;margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--dim2)}
+.footer p{font-size:.38rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.08)}
+@media(max-width:550px){.page{padding:2rem 1.2rem 3rem}.metrics{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="logo">NYCE X</div>
+  <div class="logo-sub">Premium Capital Network</div>
+  <div class="header-line"></div>
+  <div class="doc-title">5th División Madrid — Deal Structure & Underwriting</div>
+  <div class="doc-sub">Sports · Distressed Acquisition · Tokenized Equity · Secondary Market Thesis</div>
+</div>
+
+<!-- NYCE X RAISE -->
+<div class="section-label">NYCE X Capital Raise</div>
+<div class="section-title">$1M Raise — Platform Economics</div>
+
+<table class="tbl">
+  <thead><tr><th>Line Item</th><th>Amount</th></tr></thead>
+  <tbody>
+    <tr class="highlight"><td>Gross Capital Raised (NYCE Retail Investors)</td><td>$1,000,000</td></tr>
+    <tr><td>NYCE X Structuring & Origination</td><td>($125,000)</td></tr>
+    <tr><td>Inveniam Tokenization Infrastructure</td><td>($125,000)</td></tr>
+    <tr><td>Post-Acquisition Management Reorganization</td><td>($250,000)</td></tr>
+    <tr class="gold-row"><td>Net Capital Deployed to Acquisition</td><td>$500,000</td></tr>
+  </tbody>
+</table>
+
+<div class="divider"></div>
+
+<!-- ACQUISITION -->
+<div class="section-label">Acquisition</div>
+<div class="section-title">$500K Acquisition — Motivated Seller</div>
+<div class="section-desc">Owner of a 5th División Madrid football club is fatigued and willing to sell outright for $500K. Active roster, league standing, and <strong style="color:var(--fg)">200,000+ social media followers</strong>. Club is on track for promotion to the league above.</div>
+
+<table class="tbl">
+  <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Acquisition Price (Motivated Seller)</td><td>$500,000</td></tr>
+    <tr><td>Comparable Valuation (League Above)</td><td>$2,000,000</td></tr>
+    <tr class="green-row"><td>Day-One Equity Capture</td><td>$500,000</td></tr>
+    <tr class="dim-row"><td>50% discount to comparable valuation path</td><td></td></tr>
+  </tbody>
+</table>
+
+<div class="divider"></div>
+
+<!-- INVESTOR POSITION -->
+<div class="section-label">Investor Position</div>
+<div class="section-title">What NYCE Retail Investors Receive</div>
+<div class="section-desc">Investors receive tokenized equity in the football club at a $1M valuation. For $100, someone in Botswana can own a piece of a football team in Madrid.</div>
+
+<table class="tbl">
+  <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr class="section-break"><td colspan="2">Ownership Structure</td></tr>
+    <tr class="highlight"><td>NYCE Retail Investors</td><td>90%</td></tr>
+    <tr class="gold-row"><td>NYCE X (Sponsor Equity)</td><td>10%</td></tr>
+    <tr class="spacer"><td></td><td></td></tr>
+    <tr class="section-break"><td colspan="2">Valuation & Upside</td></tr>
+    <tr><td>Tokenized Issuance Valuation</td><td>$1,000,000</td></tr>
+    <tr><td>Comparable Valuation (Promotion)</td><td>$2,000,000</td></tr>
+    <tr class="green-row"><td>Investor Upside on Promotion</td><td>1.8x</td></tr>
+    <tr class="dim-row"><td>90% of $2M = $1.8M on $1M invested</td><td></td></tr>
+    <tr class="spacer"><td></td><td></td></tr>
+    <tr><td>Minimum Investment</td><td>$100</td></tr>
+  </tbody>
+</table>
+
+<div class="divider"></div>
+
+<!-- SECONDARY MARKET THESIS -->
+<div class="section-label">Core Thesis</div>
+<div class="section-title">Secondary Market Liquidity — Day One</div>
+<div class="section-desc">This deal tests a specific hypothesis: <strong style="color:var(--fg)">fan-driven liquidity pools can power tokenization-backed private IPO dynamics for assets under $10M.</strong> The club's 200,000+ followers combined with NYCE's 2.5M+ retail network create a dual-source demand engine for both the primary raise and secondary trading.</div>
+
+<table class="tbl">
+  <thead><tr><th>Metric</th><th>Target</th></tr></thead>
+  <tbody>
+    <tr class="section-break"><td colspan="2">Distribution Engine</td></tr>
+    <tr><td>Club Social Following</td><td>200,000+</td></tr>
+    <tr><td>NYCE Retail Network</td><td>2,500,000+</td></tr>
+    <tr class="highlight"><td>Combined Addressable Audience</td><td>2,700,000+</td></tr>
+    <tr class="section-break"><td colspan="2">Secondary Market Targets</td></tr>
+    <tr><td>Token Holders</td><td>5,000 – 10,000+</td></tr>
+    <tr><td>Estimated Daily Trading Volume (1–3% of cap)</td><td>$5,000 – $15,000</td></tr>
+    <tr><td>Secondary Market</td><td>Live from day one</td></tr>
+    <tr><td>Price Discovery</td><td>Organic, fan + investor driven</td></tr>
+  </tbody>
+</table>
+
+<div class="arb-box" style="margin-top:1.5rem;">
+  <div class="arb-label">◆ Why a Football Club</div>
+  <div class="arb-text">
+    Sports assets have <strong>built-in emotional demand</strong> that financial assets do not. A tokenized football club generates organic trading activity because holders are fans, not just investors. Promotion races, match results, and transfer windows create <strong>narrative-driven price discovery</strong> that compresses the time from issuance to active secondary market. With 200,000+ existing followers providing native demand and NYCE's 2.5M+ network providing capital, this is the ideal asset to prove that <strong>fan-driven liquidity pools can power private IPOs for assets under $10M</strong> — a category with no institutional infrastructure and no current owner.
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PLATFORM ECONOMICS -->
+<div class="section-label">Platform Economics</div>
+<div class="section-title">Revenue Summary</div>
+
+<table class="tbl">
+  <thead><tr><th>Line Item</th><th>Amount</th></tr></thead>
+  <tbody>
+    <tr class="section-break"><td colspan="2">Fee Revenue</td></tr>
+    <tr><td>NYCE X Structuring & Origination</td><td>$125,000</td></tr>
+    <tr><td>Inveniam Tokenization Infrastructure</td><td>$125,000</td></tr>
+    <tr class="gold-row"><td>Total Platform Revenue</td><td>$250,000</td></tr>
+    <tr class="section-break"><td colspan="2">Sponsor Equity</td></tr>
+    <tr><td>NYCE X Retained Equity (10% of club)</td><td>$100,000</td></tr>
+    <tr class="dim-row"><td>At current valuation; worth $200K on promotion</td><td></td></tr>
+  </tbody>
+</table>
+
+<div class="metrics" style="margin-top:1.5rem;">
+  <div class="metric gold-metric">
+    <div class="metric-label">NYCE X Revenue</div>
+    <div class="metric-value">$125K</div>
+    <div class="metric-note">Structuring & origination</div>
+  </div>
+  <div class="metric gold-metric">
+    <div class="metric-label">Inveniam Revenue</div>
+    <div class="metric-value">$125K</div>
+    <div class="metric-note">Tokenization infrastructure</div>
+  </div>
+  <div class="metric green-metric">
+    <div class="metric-label">Investor Ownership</div>
+    <div class="metric-value">90%</div>
+    <div class="metric-note">1.8x on promotion to league above</div>
+  </div>
+  <div class="metric green-metric">
+    <div class="metric-label">NYCE X Equity</div>
+    <div class="metric-value">10%</div>
+    <div class="metric-note">$200K on promotion · zero capital deployed</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PLATFORM ARCHITECTURE -->
+<div class="section-label">Platform Architecture</div>
+<div class="section-title">NYCE vs. NYCE X — Roles</div>
+
+<table class="tbl">
+  <thead><tr><th>Entity</th><th>Role</th></tr></thead>
+  <tbody>
+    <tr class="gold-row"><td>NYCE X</td><td>Sponsor · Underwriter · Origination</td></tr>
+    <tr class="dim-row"><td>Sources deal, structures securities, manages raise</td><td></td></tr>
+    <tr class="spacer"><td></td><td></td></tr>
+    <tr class="gold-row"><td>Inveniam</td><td>Tokenization Infrastructure</td></tr>
+    <tr class="dim-row"><td>Token issuance, settlement rails, secondary market infrastructure</td><td></td></tr>
+    <tr class="spacer"><td></td><td></td></tr>
+    <tr class="highlight"><td>NYCE</td><td>Retail Distribution · Investor Base · Secondary Market</td></tr>
+    <tr class="dim-row"><td>2.5M+ members invest at $100 minimum and provide secondary trading liquidity</td><td></td></tr>
+  </tbody>
+</table>
+
+<div class="arb-box" style="margin-top:1.5rem;">
+  <div class="arb-label">◆ The Liquidity Loop</div>
+  <div class="arb-text">
+    NYCE retail investors who participate in the primary raise become the <strong>secondary market</strong>. The same 2.5M+ member network that fills the raise provides ongoing trading liquidity. New members discover the token through NYCE's distribution channels and enter as secondary buyers. This creates a <strong>self-reinforcing liquidity loop</strong>: more holders → more volume → tighter spreads → more confidence → more holders. Traditional private equity has zero secondary liquidity. This deal creates it from day one.
+  </div>
+</div>
+
+<!-- BOTTOM LINE -->
+<div class="bottom-line" style="margin-top:1.5rem;">
+  <div class="bl-label">The Bottom Line</div>
+  <div class="bl-text">
+    <strong>NYCE X</strong> acquires a football club at <strong>$500K</strong> with a <strong>$2M promotion path</strong>. <strong>NYCE</strong> retail investors fill the <strong>$1M raise</strong> at $100 minimum and receive <strong>90% ownership</strong> at a $1M valuation — a clear <strong>1.8x on promotion</strong>. NYCE X retains <strong>10% sponsor equity</strong> worth $200K on promotion, plus <strong>$125K in fees</strong>. Inveniam collects <strong>$125K</strong> for tokenization infrastructure. <strong>$250K</strong> is allocated to post-acquisition management reorganization. The primary objective is proving that NYCE's distribution network — combined with the club's <strong>200,000+ followers</strong> — can <strong>create a live, functioning secondary market</strong> for a tokenized security from day one. Cost of capital to the issuer: <strong>zero</strong>. Because NYCE X is the issuer.
+  </div>
+</div>
+
+<div class="footer" style="margin-top:2.5rem;">
+  <p>NYCE X — Premium Capital Network © 2026</p>
+  <p style="margin-top:.4rem;">Confidential · For Authorized Recipients Only</p>
+</div>
+
+</div>
+</body>
+</html>

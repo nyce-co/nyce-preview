@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NYCE X — Deal Structure & Underwriting Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Oswald:wght@200;300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #c5a455; --gold-dim: rgba(197,164,85,.12); --gold-border: rgba(197,164,85,.25);
+  --bg: #050505; --fg: #fff; --dim: rgba(255,255,255,.35); --dim2: rgba(255,255,255,.08); --dim3: rgba(255,255,255,.04);
+  --green: #4ade80; --green-dim: rgba(74,222,128,.08); --green-border: rgba(74,222,128,.2);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+
+.ticker-wrap{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(5,5,5,.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--dim2);height:28px;overflow:hidden}
+.ticker{display:flex;align-items:center;height:100%;animation:scroll 30s linear infinite;white-space:nowrap}
+.ticker span{font-family:'Space Mono',monospace;font-size:.45rem;letter-spacing:.1em;color:var(--dim);padding:0 2.5rem}
+.ticker .gold{color:var(--gold)}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+.page{max-width:720px;margin:0 auto;padding:3.5rem 2rem 4rem}
+.header{text-align:center;margin-bottom:3rem;padding-top:1rem}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:2rem;letter-spacing:.35em;margin-right:-.35em}
+.logo-sub{font-family:'Oswald',sans-serif;font-weight:200;font-size:.5rem;letter-spacing:.5em;text-transform:uppercase;color:var(--dim);margin-top:.5rem}
+.header-line{width:30px;height:1px;background:var(--gold);margin:1.2rem auto 0;opacity:.4}
+.doc-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.06em;margin-top:1.5rem}
+.doc-sub{font-family:'Space Mono',monospace;font-size:.4rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-top:.6rem}
+.doc-date{font-family:'Space Mono',monospace;font-size:.38rem;letter-spacing:.12em;color:rgba(255,255,255,.15);margin-top:.4rem}
+
+.section{margin-bottom:3rem}
+.section-label{font-family:'Space Mono',monospace;font-size:.42rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:.6;margin-bottom:.3rem}
+.section-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:.04em;margin-bottom:.4rem}
+.section-desc{font-size:.78rem;color:var(--dim);line-height:1.7;max-width:600px}
+
+.arb-box{border:1px solid var(--gold-border);background:var(--gold-dim);padding:1.5rem 1.8rem;margin:2rem 0;position:relative;overflow:hidden}
+.arb-box::before{content:'◆';position:absolute;top:-8px;right:20px;font-size:1.2rem;color:var(--gold);opacity:.15}
+.arb-label{font-family:'Space Mono',monospace;font-size:.42rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem}
+.arb-text{font-size:.75rem;color:rgba(255,255,255,.55);line-height:1.8}
+.arb-text strong{color:var(--fg);font-weight:500}
+.arb-items{display:flex;flex-direction:column;gap:.5rem;margin-top:1rem}
+.arb-item{display:flex;align-items:flex-start;gap:.6rem;font-size:.7rem;color:rgba(255,255,255,.45);line-height:1.6}
+.arb-item::before{content:'→';color:var(--gold);font-family:'Space Mono',monospace;font-size:.6rem;flex-shrink:0;margin-top:.15rem}
+
+.deal{border:1px solid var(--dim2);padding:2rem;margin-bottom:2.5rem;position:relative}
+.deal-number{font-family:'Space Mono',monospace;font-size:.38rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:.3rem}
+.deal-name{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:.04em;margin-bottom:.15rem}
+.deal-type{font-family:'Space Mono',monospace;font-size:.42rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);opacity:.7}
+.deal-narrative{font-size:.72rem;color:var(--dim);line-height:1.8;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--dim2);font-style:italic}
+
+.tbl{width:100%;margin-top:1.5rem;border-collapse:collapse}
+.tbl th{font-family:'Space Mono',monospace;font-size:.4rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);text-align:left;padding:.6rem 0;border-bottom:1px solid var(--dim2);font-weight:400}
+.tbl th:last-child{text-align:right}
+.tbl th:nth-child(2):not(:last-child){text-align:left}
+.tbl td:nth-child(3){text-align:right;font-family:'Space Mono',monospace;font-size:.72rem}
+.tbl td{font-size:.78rem;padding:.55rem 0;border-bottom:1px solid var(--dim3);color:rgba(255,255,255,.7);vertical-align:top}
+.tbl td:last-child{text-align:right;font-family:'Space Mono',monospace;font-size:.72rem}
+.tbl tr.highlight td{color:var(--fg);font-weight:500}
+.tbl tr.gold-row td{color:var(--gold);font-weight:500}
+.tbl tr.green-row td{color:var(--green);font-weight:500}
+.tbl tr.dim-row td{color:rgba(255,255,255,.25);font-size:.7rem;border-bottom:none}
+.tbl tr.spacer td{border:none;padding:.3rem 0}
+.tbl tr.section-break td{border-bottom:1px solid var(--dim2);padding-top:1rem;font-family:'Space Mono',monospace;font-size:.4rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
+
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:1.5rem}
+.metric{border:1px solid var(--dim2);padding:1rem 1.2rem}
+.metric.gold-metric{border-color:var(--gold-border);background:var(--gold-dim)}
+.metric.green-metric{border-color:var(--green-border);background:var(--green-dim)}
+.metric-label{font-family:'Space Mono',monospace;font-size:.38rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-bottom:.4rem}
+.metric-value{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:.02em}
+.metric.gold-metric .metric-value{color:var(--gold)}
+.metric.green-metric .metric-value{color:var(--green)}
+.metric-note{font-size:.6rem;color:var(--dim);margin-top:.3rem;line-height:1.4}
+.metric-full{grid-column:1/-1}
+
+.bottom-line{border:1px solid var(--green-border);background:var(--green-dim);padding:1.5rem 1.8rem;margin-top:1.5rem}
+.bottom-line .bl-label{font-family:'Space Mono',monospace;font-size:.42rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin-bottom:.6rem}
+.bottom-line .bl-text{font-size:.78rem;color:rgba(255,255,255,.6);line-height:1.8}
+.bottom-line .bl-text strong{color:var(--fg);font-weight:500}
+
+.terms{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--dim2)}
+.terms-title{font-family:'Space Mono',monospace;font-size:.42rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:1rem}
+.term-item{display:flex;align-items:flex-start;gap:.6rem;font-size:.72rem;color:rgba(255,255,255,.4);line-height:1.6;margin-bottom:.5rem}
+.term-item::before{content:'•';color:var(--gold);flex-shrink:0;margin-top:0}
+
+.divider{height:1px;background:var(--dim2);margin:3rem 0;position:relative}
+.divider::after{content:'◆';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--bg);padding:0 1rem;color:var(--gold);font-size:.6rem;opacity:.3}
+
+.footer{text-align:center;margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--dim2)}
+.footer p{font-size:.38rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.08)}
+
+@media print{
+  body{background:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ticker-wrap{display:none}
+  .page{padding:1.5rem;max-width:100%}
+  .deal{page-break-before:always;break-before:page}
+  .section,.arb-box,.metrics,.bottom-line,.tbl,.terms{page-break-inside:avoid;break-inside:avoid}
+  .divider{display:none}
+}
+@media(max-width:550px){.page{padding:3.5rem 1.2rem 3rem}.deal{padding:1.5rem 1.2rem}.metrics{grid-template-columns:1fr}.arb-box{padding:1.2rem}}
+</style>
+</head>
+<body>
+
+<div class="ticker-wrap">
+<div class="ticker">
+<span><span class="gold">◆</span> NYCE X</span>
+<span>UNDERWRITING & DEAL STRUCTURE</span>
+<span>DISCOUNT-TO-PAR ARBITRAGE MODEL</span>
+<span><span class="gold">◆</span> CONFIDENTIAL</span>
+<span>REAL ESTATE · SPORTS · TOKENIZATION</span>
+<span>FEBRUARY 2026</span>
+<span><span class="gold">◆</span> NYCE X</span>
+<span>UNDERWRITING & DEAL STRUCTURE</span>
+<span>DISCOUNT-TO-PAR ARBITRAGE MODEL</span>
+<span><span class="gold">◆</span> CONFIDENTIAL</span>
+<span>REAL ESTATE · SPORTS · TOKENIZATION</span>
+<span>FEBRUARY 2026</span>
+</div>
+</div>
+
+<div class="page">
+
+<div class="header">
+  <div class="logo">NYCE X</div>
+  <div class="logo-sub">Premium Capital Network</div>
+  <div class="header-line"></div>
+  <div class="doc-title">Deal Structure & Underwriting Analysis</div>
+  <div class="doc-sub">Discount-to-Par Arbitrage Model · Two-Deal Showcase</div>
+  <div class="doc-date">Prepared February 2026 · Confidential</div>
+</div>
+
+<!-- ==================== -->
+<!-- THE MODEL -->
+<!-- ==================== -->
+<div class="section">
+  <div class="section-label">Section 01</div>
+  <div class="section-title">The NYCE X Underwriting Model</div>
+  <div class="section-desc">
+    NYCE X does not charge issuers a "cost of capital." The platform sources equity at a discount to fair value, structures securities at par, and distributes to retail investors at a premium. The spread funds all platform economics, delivers investor IRR, and preserves issuer value — simultaneously.
+  </div>
+</div>
+
+<!-- UNIT ECONOMICS -->
+<div class="section" style="margin-top:2rem;">
+  <div class="section-label">Unit Economics</div>
+  <div class="section-title">Standard Deal — $1M Raise</div>
+</div>
+
+<table class="tbl">
+  <thead>
+    <tr><th>Line Item</th><th>Amount</th></tr>
+  </thead>
+  <tbody>
+    <tr class="section-break"><td colspan="2">Capital Raised</td></tr>
+    <tr class="highlight"><td>Gross Capital Raised</td><td>$1,000,000</td></tr>
+
+    <tr class="section-break"><td colspan="2">Source — Discount to Par</td></tr>
+    <tr><td>Fair Market Value of Underlying Asset</td><td>$1,000,000</td></tr>
+    <tr><td>NYCE X Acquisition Basis (25% Discount)</td><td>$750,000</td></tr>
+    <tr class="gold-row"><td>Spread Unlocked</td><td>$250,000</td></tr>
+
+    <tr class="section-break"><td colspan="2">Fee Allocation (from Spread)</td></tr>
+    <tr><td>Sourcing, Strategy & Deal Structuring</td><td>($150,000)</td></tr>
+    <tr><td>Tokenization & Legal Setup</td><td>($50,000)</td></tr>
+    <tr><td>Distribution & Capital Introduction</td><td>($50,000)</td></tr>
+    <tr class="gold-row"><td>Total NYCE X Fee (All-In)</td><td>($250,000)</td></tr>
+
+    <tr class="section-break"><td colspan="2">Net Positions</td></tr>
+    <tr class="highlight"><td>Capital Deployed to Asset / Issuer</td><td>$750,000</td></tr>
+    <tr class="gold-row"><td>Platform Revenue</td><td>$250,000</td></tr>
+
+    <tr class="section-break"><td colspan="2">Cost of Capital — Issuer Perspective</td></tr>
+    <tr><td>Direct Fee Charged to Issuer</td><td>$0</td></tr>
+    <tr><td>Effective Issuer Cost (Discount Given)</td><td>25%</td></tr>
+    <tr class="dim-row"><td style="line-height:1.7;padding-top:.8rem;padding-bottom:.8rem;" colspan="2">The issuer is not "paying" 25%. They are liquidating an illiquid position at a discount they have already accepted — because they need liquidity, lack leverage, or value what NYCE X delivers (distribution, tokenization, community, PR) more than the spread. The discount is the price of access, not a fee.</td></tr>
+
+    <tr class="section-break"><td colspan="2">Investor Return Profile</td></tr>
+    <tr><td>Entry Basis (Effective)</td><td>$0.75 / $1.00</td></tr>
+    <tr><td>Built-In Margin of Safety</td><td>25%</td></tr>
+    <tr class="green-row"><td>Target IRR (4–5 Year Hold)</td><td>15–20%</td></tr>
+    <tr><td>Return Driver</td><td>Appreciation + discount</td></tr>
+  </tbody>
+</table>
+
+<div class="bottom-line" style="margin-top:1.5rem;">
+  <div class="bl-label">Why It Works for Everyone</div>
+  <div class="bl-text">
+    <strong>Issuer / LP:</strong> Gets liquidity for something illiquid — a problem no one else solves at this scale.<br>
+    <strong>Investor:</strong> Enters at 75¢ on the dollar with a 25% margin of safety and 15–20% target IRR.<br>
+    <strong>Platform:</strong> Collects $250K per $1M raised — entirely from the spread, not from the issuer's pocket.<br><br>
+    The $250K fee is not a "cost of capital." It is the price of converting an illiquid, stranded, or undervalued position into a live, distributable security — something the issuer cannot do alone.
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ARBITRAGE UNLOCK -->
+<div class="arb-box">
+  <div class="arb-label">◆ Arbitrage Unlock — Why This Model Exists</div>
+  <div class="arb-text">
+    NYCE X operates in the gap between <strong>institutional liquidity constraints</strong> and <strong>retail investor demand</strong>. The discount is not theoretical — it comes from real, recurring conditions:
+  </div>
+  <div class="arb-items">
+    <div class="arb-item">Distressed or fatigued asset holders seeking liquidity for illiquid positions before a natural exit event</div>
+    <div class="arb-item">LPs with capital locked in long-duration vehicles who need immediate cash and lack leverage to negotiate full par</div>
+    <div class="arb-item">Sponsors willing to trade economics for strategic value — PR, tokenization exposure, community distribution, or brand positioning that only NYCE X's 2.5M+ member network can deliver</div>
+    <div class="arb-item">Developer fee conversions, equity restructurings, and situations where "par" was never a real number — it was a paper position waiting to be monetized</div>
+  </div>
+  <div class="arb-text" style="margin-top:1rem;">
+    <strong>Outside of institutions, life happens.</strong> People need liquidity for something illiquid and they lack leverage any time they want to cash out before it's time. NYCE X is the mechanism.
+  </div>
+</div>
+
+<!-- RETAIL LIQUIDITY INFRASTRUCTURE -->
+<div class="section" style="margin-top:2.5rem;">
+  <div class="section-label">Distribution Engine</div>
+  <div class="section-title">The Retail Liquidity Pool</div>
+  <div class="section-desc">
+    The discount-to-par model only works if you can actually close the raise. NYCE X doesn't rely on institutional allocators or broker-dealer networks to move paper. It owns the demand.
+  </div>
+</div>
+
+<div class="metrics" style="margin-top:1.2rem;">
+  <div class="metric">
+    <div class="metric-label">Total Community</div>
+    <div class="metric-value">2.5M+</div>
+    <div class="metric-note">Members across all platforms</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label">Social Reach</div>
+    <div class="metric-value">2M+</div>
+    <div class="metric-note">Followers · organic distribution</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label">NYCE X Premium</div>
+    <div class="metric-value">$10–25K</div>
+    <div class="metric-note">High-conviction capital network</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label">Direct Distribution</div>
+    <div class="metric-value">Owned</div>
+    <div class="metric-note">Email · Meta · SMS · App</div>
+  </div>
+</div>
+
+<div class="arb-box" style="margin-top:1.2rem;border-color:var(--dim2);background:var(--dim3);">
+  <div class="arb-label" style="color:var(--fg);opacity:.5;">◆ Why This Matters to the Deal</div>
+  <div class="arb-text">
+    A seller accepts a discount because NYCE X can <strong>actually move the paper</strong>. The retail liquidity pool is what gives NYCE X leverage to source at a discount — and what makes the raise closeable in 60–90 days instead of 12 months. This is not a marketplace waiting for demand. It is a <strong>pre-built distribution infrastructure</strong> with an active investor base that has already deployed $200M+ through the network.
+  </div>
+  <div class="arb-items">
+    <div class="arb-item"><strong>Demand certainty</strong> — sellers accept discounts because NYCE X demonstrates the audience before the deal closes</div>
+    <div class="arb-item"><strong>Speed to close</strong> — owned channels mean capital commitments in weeks, not quarters</div>
+    <div class="arb-item"><strong>Access premium</strong> — tokenized, community-driven distribution creates demand for deals retail investors cannot access through traditional channels</div>
+    <div class="arb-item"><strong>Repeat deployment</strong> — 2.5M members is not a one-time list; it is a compounding capital base across every future issuance</div>
+  </div>
+</div>
+
+<!-- SECONDARY MARKET LIQUIDITY -->
+<div class="section" style="margin-top:2.5rem;">
+  <div class="section-label">Liquidity Layer</div>
+  <div class="section-title">The Secondary Market Premium</div>
+  <div class="section-desc">
+    Traditional private equity and real estate carry a 20–30% illiquidity discount (Damodaran, NYU Stern). Investors accept lower valuations because there is no exit — capital is locked for 5–10 years with no secondary market. Tokenized distribution to 10,000+ holders fundamentally changes this equation.
+  </div>
+</div>
+
+<table class="tbl">
+  <thead>
+    <tr><th>Metric</th><th>Traditional PE/RE</th><th style="text-align:right;">NYCE X Tokenized</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Secondary Market</td><td>None / broker-matched</td><td>24/7 on-chain trading</td></tr>
+    <tr><td>Holder Base</td><td>5–50 LPs</td><td>10,000+ retail holders</td></tr>
+    <tr><td>Illiquidity Discount</td><td>20–30%</td><td>Reduced / eliminated</td></tr>
+    <tr><td>Time to Exit</td><td>5–10 years (fund lifecycle)</td><td>Anytime (secondary market)</td></tr>
+    <tr><td>Settlement</td><td>Weeks to months</td><td>Minutes (on-chain)</td></tr>
+    <tr class="spacer"><td></td><td></td><td></td></tr>
+    <tr class="green-row"><td>Liquidity Premium Recaptured</td><td>—</td><td>10–20% of asset value</td></tr>
+  </tbody>
+</table>
+
+<div class="arb-box" style="margin-top:1.5rem;border-color:var(--green-border);background:var(--green-dim);">
+  <div class="arb-label" style="color:var(--green);">◆ What 10,000 Holders Creates</div>
+  <div class="arb-text">
+    When a security token is distributed to 10,000+ holders across NYCE's network, it generates <strong>organic daily trading volume</strong> on secondary markets:
+  </div>
+  <div class="arb-items">
+    <div class="arb-item"><strong>Daily volume of 1–3% of market cap</strong> — a $1M issuance with 10,000 holders can generate $10K–$30K in daily secondary volume</div>
+    <div class="arb-item"><strong>Bid-ask spreads tighten</strong> — more holders means more natural buyers and sellers</div>
+    <div class="arb-item"><strong>Illiquidity discount collapses</strong> — from 20–30% to 5–10% or less</div>
+    <div class="arb-item"><strong>Net effect: 10–20% value uplift</strong> — captured as additional value for both the platform and investors</div>
+  </div>
+  <div class="arb-text" style="margin-top:1rem;">
+    <strong>The illiquidity discount is the most well-documented valuation adjustment in private markets</strong> (Damodaran, Silber, Longstaff). Tokenization doesn't eliminate risk — it eliminates the structural penalty investors pay for having no exit.
+  </div>
+</div>
+
+<div class="metrics" style="margin-top:1.2rem;">
+  <div class="metric green-metric">
+    <div class="metric-label">Liquidity Premium Recaptured</div>
+    <div class="metric-value">10–20%</div>
+    <div class="metric-note">Of asset value — by converting zero-liquidity PE/RE into tokenized security with 10K+ holder base and active secondary market</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label">On a $1M Issuance</div>
+    <div class="metric-value">$100–200K</div>
+    <div class="metric-note">Additional value created by eliminating the traditional illiquidity discount</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+<div class="section" style="margin-top:2.5rem;">
+  <div class="section-label">Spread Mechanics</div>
+  <div class="section-title">How NYCE X Prices a Deal</div>
+</div>
+
+<table class="tbl">
+  <thead>
+    <tr><th>Layer</th><th>Mechanic</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Acquisition / Source</td><td>15–25% discount to par value</td></tr>
+    <tr><td>Issuance / Structuring</td><td>Securities issued at par (fair market value)</td></tr>
+    <tr class="spacer"><td></td><td></td></tr>
+    <tr class="gold-row"><td>Gross Spread Created</td><td>15–25%</td></tr>
+    <tr class="spacer"><td></td><td></td></tr>
+    <tr><td>→ Platform Fee (NYCE X)</td><td>Collected from spread, not issuer</td></tr>
+    <tr><td>→ Distribution / IR Team</td><td>Compensated from spread</td></tr>
+    <tr><td>→ Investor IRR (Target)</td><td>15–20% over 4–5 year hold</td></tr>
+  </tbody>
+</table>
+
+<div class="divider"></div>
+
+<!-- ==================== -->
+<!-- DEAL 01: TEMPLE -->
+<!-- ==================== -->
+<div class="deal">
+  <div class="deal-number">Deal 01 of 02</div>
+  <div class="deal-name">TEMPLE</div>
+  <div class="deal-type">Real Estate · Distressed Acquisition · Student Housing · 105 Suites</div>
+  <div class="deal-narrative">
+    A 105-suite student housing portfolio across from Temple University's football training facility, available at 55% below appraised value due to a construction lender foreclosure. NYCE X raises $1.25M from NYCE retail investors, deploys $1M to acquire the asset, and partners with Lynd Group (50/50 JV, signed LOI) to fund construction completion. Recapitalization or sale at 36 months.
+  </div>
+
+  <table class="tbl">
+    <thead><tr><th>Line Item</th><th>Amount</th></tr></thead>
+    <tbody>
+      <tr class="section-break"><td colspan="2">NYCE X Capital Raise</td></tr>
+      <tr class="highlight"><td>Gross Capital Raised (NYCE Retail Investors)</td><td>$1,250,000</td></tr>
+      <tr><td>NYCE X Structuring & Origination</td><td>($125,000)</td></tr>
+      <tr><td>Inveniam Tokenization Infrastructure</td><td>($125,000)</td></tr>
+      <tr class="gold-row"><td>Net Capital Deployed to Acquisition</td><td>$1,000,000</td></tr>
+
+      <tr class="section-break"><td colspan="2">Acquisition Capital Stack</td></tr>
+      <tr><td>NYCE Retail Raise (Equity)</td><td>$1,000,000</td></tr>
+      <tr><td>Debt Financing</td><td>$2,000,000</td></tr>
+      <tr class="highlight"><td>Total Acquisition Capital</td><td>$3,000,000</td></tr>
+
+      <tr class="section-break"><td colspan="2">Asset Valuation</td></tr>
+      <tr><td>Acquisition Price</td><td>$3,000,000</td></tr>
+      <tr><td>Appraised Value (As-Is)</td><td>$6,700,000</td></tr>
+      <tr class="green-row"><td>Day-One Equity Capture</td><td>$3,700,000</td></tr>
+      <tr class="dim-row"><td>55% discount to appraised value</td><td></td></tr>
+
+      <tr class="section-break"><td colspan="2">Stabilized NOI (Phases 1 + 2 + 3)</td></tr>
+      <tr><td>Phase 1 — 17 suites (60% margin)</td><td>$101,000</td></tr>
+      <tr><td>Phase 2 — 32 doors NNN master lease (95% margin)</td><td>$547,000</td></tr>
+      <tr><td>Phase 3 — 56 suites + commercial (60% margin)</td><td>$504,000</td></tr>
+      <tr class="green-row"><td>Total Stabilized NOI</td><td>$1,152,000</td></tr>
+
+      <tr class="section-break"><td colspan="2">Financing Costs (36-Month Hold)</td></tr>
+      <tr><td>Acquisition Bridge Interest (8%, 36 mo.)</td><td>$480,000</td></tr>
+      <tr><td>Construction Financing Interest (9%, 36 mo.)</td><td>$2,000,000</td></tr>
+      <tr class="highlight"><td>Total Financing Costs</td><td>$2,480,000</td></tr>
+
+      <tr class="section-break"><td colspan="2">Exit — Refi/Sale at 36 Months (6.5% Cap)</td></tr>
+      <tr class="highlight"><td>Stabilized Value</td><td>$17,700,000</td></tr>
+      <tr><td>Less: Acquisition Bridge Payoff + Interest</td><td>($2,480,000)</td></tr>
+      <tr><td>Less: Construction Financing Payoff + Interest</td><td>($9,500,000)</td></tr>
+      <tr class="green-row"><td>Net Equity to Distribute</td><td>$5,720,000</td></tr>
+      <tr class="dim-row"><td>50% to NYCE X side per JV</td><td></td></tr>
+      <tr class="highlight"><td>NYCE X Side Equity</td><td>$2,860,000</td></tr>
+
+      <tr class="section-break"><td colspan="2">Waterfall — 8% Pref / 70-30 Carry</td></tr>
+      <tr><td>Return of Capital + 8% Pref (36 mo.)</td><td>$1,240,000</td></tr>
+      <tr><td>70% of Remaining to NYCE Retail Investors</td><td>$1,134,000</td></tr>
+      <tr><td>30% Carry to Sponsors (NYCE X + Lynd)</td><td>$486,000</td></tr>
+      <tr class="green-row"><td>Total to NYCE Retail Investors</td><td>$2,374,000</td></tr>
+      <tr class="gold-row"><td>Total to Sponsors (Carry)</td><td>$486,000</td></tr>
+    </tbody>
+  </table>
+
+  <div class="metrics">
+    <div class="metric green-metric">
+      <div class="metric-label">Investor Return at $100</div>
+      <div class="metric-value">$237</div>
+      <div class="metric-note">2.37x multiple · 36-month hold</div>
+    </div>
+    <div class="metric green-metric">
+      <div class="metric-label">Investor IRR</div>
+      <div class="metric-value">33%</div>
+      <div class="metric-note">Conservative · 6.5% cap · 8% bridge · 9% construction</div>
+    </div>
+    <div class="metric gold-metric">
+      <div class="metric-label">Platform Fee</div>
+      <div class="metric-value">$250K</div>
+      <div class="metric-note">Structuring & tokenization fee</div>
+    </div>
+    <div class="metric gold-metric">
+      <div class="metric-label">Sponsor Carry</div>
+      <div class="metric-value">$486K</div>
+      <div class="metric-note">30% above 8% pref · split via 50/50 JV</div>
+    </div>
+  </div>
+
+  <div class="bottom-line">
+    <div class="bl-label">The Bottom Line</div>
+    <div class="bl-text">
+      <strong>NYCE X</strong> underwrites and structures the deal. <strong>NYCE</strong> retail investors fill the <strong>$1.25M raise</strong> at $100 minimum, deploying <strong>$1M</strong> to acquire a 105-suite student housing portfolio at <strong>55% below appraised value</strong>. Lynd Group funds construction completion via a 50/50 JV. After <strong>8% bridge and 9% construction financing</strong>, the conservative scenario returns <strong>2.37x ($237 on every $100)</strong> at a <strong>33% IRR</strong> over 36 months. NYCE's secondary market provides token holders with liquidity optionality unavailable in traditional private real estate.
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ==================== -->
+<!-- DEAL 02: MADRID -->
+<!-- ==================== -->
+<div class="deal">
+  <div class="deal-number">Deal 02 of 02</div>
+  <div class="deal-name">5th División — Madrid Football Club</div>
+  <div class="deal-type">Sports · Distressed Acquisition · Tokenized Equity · Secondary Market</div>
+  <div class="deal-narrative">
+    Owner of a 5th División Madrid football club is fatigued and willing to sell outright for $500K. Club has an active roster, league standing, 200,000+ social media followers, and is on track for promotion to the league above where comps trade at $2M. NYCE X acquires the club, issues tokenized equity to NYCE retail investors at a $1M valuation, and creates a secondary market from day one.
+  </div>
+
+  <table class="tbl">
+    <thead><tr><th>Line Item</th><th>Amount</th></tr></thead>
+    <tbody>
+      <tr class="section-break"><td colspan="2">NYCE X Capital Raise</td></tr>
+      <tr class="highlight"><td>Gross Capital Raised (NYCE Retail Investors)</td><td>$1,000,000</td></tr>
+      <tr><td>NYCE X Structuring & Origination</td><td>($125,000)</td></tr>
+      <tr><td>Inveniam Tokenization Infrastructure</td><td>($125,000)</td></tr>
+      <tr><td>Post-Acquisition Management Reorganization</td><td>($250,000)</td></tr>
+      <tr class="gold-row"><td>Net Capital Deployed to Acquisition</td><td>$500,000</td></tr>
+
+      <tr class="section-break"><td colspan="2">Acquisition</td></tr>
+      <tr><td>Acquisition Price (Motivated Seller)</td><td>$500,000</td></tr>
+      <tr><td>Comparable Valuation (League Above)</td><td>$2,000,000</td></tr>
+      <tr class="green-row"><td>Day-One Equity Capture</td><td>$500,000</td></tr>
+
+      <tr class="section-break"><td colspan="2">Ownership Structure</td></tr>
+      <tr class="highlight"><td>NYCE Retail Investors</td><td>90%</td></tr>
+      <tr class="gold-row"><td>NYCE X (Sponsor Equity)</td><td>10%</td></tr>
+      <tr class="spacer"><td></td><td></td></tr>
+      <tr><td>Tokenized Issuance Valuation</td><td>$1,000,000</td></tr>
+      <tr><td>Investor Upside on Promotion (90% of $2M)</td><td>1.8x</td></tr>
+
+      <tr class="section-break"><td colspan="2">Secondary Market Thesis</td></tr>
+      <tr><td>Club Social Following</td><td>200,000+</td></tr>
+      <tr><td>NYCE Retail Network</td><td>2,500,000+</td></tr>
+      <tr class="highlight"><td>Combined Addressable Audience</td><td>2,700,000+</td></tr>
+      <tr><td>Target Token Holders</td><td>5,000 – 10,000+</td></tr>
+      <tr><td>Estimated Daily Trading Volume</td><td>$5,000 – $15,000</td></tr>
+    </tbody>
+  </table>
+
+  <div class="metrics">
+    <div class="metric gold-metric">
+      <div class="metric-label">NYCE X Revenue</div>
+      <div class="metric-value">$125K</div>
+      <div class="metric-note">Structuring & origination</div>
+    </div>
+    <div class="metric gold-metric">
+      <div class="metric-label">Inveniam Revenue</div>
+      <div class="metric-value">$125K</div>
+      <div class="metric-note">Tokenization infrastructure</div>
+    </div>
+    <div class="metric green-metric">
+      <div class="metric-label">Investor Ownership</div>
+      <div class="metric-value">90%</div>
+      <div class="metric-note">1.8x on promotion to league above</div>
+    </div>
+    <div class="metric green-metric">
+      <div class="metric-label">NYCE X Equity</div>
+      <div class="metric-value">10%</div>
+      <div class="metric-note">$200K on promotion · zero capital deployed</div>
+    </div>
+  </div>
+
+  <div class="bottom-line">
+    <div class="bl-label">The Bottom Line</div>
+    <div class="bl-text">
+      <strong>NYCE X</strong> acquires a football club at <strong>$500K</strong> with a <strong>$2M promotion path</strong>. <strong>NYCE</strong> retail investors fill the <strong>$1M raise</strong> at $100 minimum and receive <strong>90% ownership</strong> at a $1M valuation — a clear <strong>1.8x on promotion</strong>. Platform collects <strong>$250K in revenue</strong> ($125K NYCE X / $125K Inveniam). The primary objective is proving that NYCE's distribution network — combined with the club's <strong>200,000+ followers</strong> — can <strong>create a live, functioning secondary market</strong> for a tokenized security from day one. For $100, someone in Botswana can own a piece of a football team in Madrid. Cost of capital to the issuer: <strong>zero</strong>. Because NYCE X is the issuer.
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ==================== -->
+<!-- COMBINED SUMMARY -->
+<!-- ==================== -->
+<div class="section">
+  <div class="section-label">Combined</div>
+  <div class="section-title">Two-Deal Summary</div>
+</div>
+
+<table class="tbl">
+  <thead><tr><th>Metric</th><th>Combined</th></tr></thead>
+  <tbody>
+    <tr><td>Total Gross Capital Raised</td><td>$2,250,000</td></tr>
+    <tr class="gold-row"><td>Total Platform Revenue (NYCE X + Inveniam)</td><td>$500,000</td></tr>
+    <tr><td>Total Capital Deployed to Assets</td><td>$1,500,000</td></tr>
+    <tr><td>NYCE X Sponsor Equity (Madrid, 10%)</td><td>$100,000</td></tr>
+    <tr><td>NYCE X Sponsor Carry (TEMPLE)</td><td>$486,000</td></tr>
+    <tr><td>Issuer Cost of Capital</td><td>$0</td></tr>
+  </tbody>
+</table>
+
+<div class="metrics" style="margin-top:1.5rem;">
+  <div class="metric gold-metric metric-full">
+    <div class="metric-label">Total NYCE X Economics Across Two Deals</div>
+    <div class="metric-value">$836,000</div>
+    <div class="metric-note">$250K fees + $486K carry (TEMPLE) + $100K sponsor equity (Madrid). On $2.25M raised. This is the NYCE X model.</div>
+  </div>
+</div>
+
+<!-- TERMS -->
+<div class="terms">
+  <div class="terms-title">Payment Terms & Notes</div>
+  <div class="term-item">NYCE X fees collected from first disbursement of each raise, not from issuer pocket</div>
+  <div class="term-item">Distribution/IR team compensated upon close from spread economics</div>
+  <div class="term-item">NYCE X commits to campaign until minimum $500K raised per deal</div>
+  <div class="term-item">Tokenized distribution model with community-driven demand across NYCE X network</div>
+  <div class="term-item">TEMPLE: 8% pref / 70-30 carry. 36-month hold. Lynd 50/50 JV. 8% bridge and 9% construction financing.</div>
+  <div class="term-item">Madrid: 90/10 ownership. No debt. Fan-driven liquidity pools for tokenization-powered private IPO dynamics for assets under $10M.</div>
+</div>
+
+<!-- CLOSING -->
+<div class="arb-box" style="margin-top:2.5rem;">
+  <div class="arb-label">◆ On "Cost of Capital"</div>
+  <div class="arb-text">
+    The question "what does it cost the issuer to raise on your platform?" assumes NYCE X is a platform. It is not. <strong>NYCE X is a principal.</strong> It sources discounted equity positions, structures securities, and distributes to its own investor base. The "cost" is absorbed by the spread between acquisition and issuance — a spread that exists because outside of institutions, liquidity constraints create opportunity. The issuer's cost of capital is zero because NYCE X <strong>is</strong> the issuer.
+  </div>
+</div>
+
+<div class="footer">
+  <p>NYCE X — Premium Capital Network © 2026</p>
+  <p style="margin-top:.4rem;">Confidential · For Authorized Recipients Only</p>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NYCE X — TEMPLE Deal Structure</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Oswald:wght@200;300;400&family=DM+Sans:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c5a455;--gold-dim:rgba(197,164,85,.12);--gold-border:rgba(197,164,85,.25);--bg:#050505;--fg:#fff;--dim:rgba(255,255,255,.35);--dim2:rgba(255,255,255,.08);--dim3:rgba(255,255,255,.04);--green:#4ade80;--green-dim:rgba(74,222,128,.08);--green-border:rgba(74,222,128,.2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+.page{max-width:660px;margin:0 auto;padding:3rem 2rem 4rem}
+.header{text-align:center;margin-bottom:2.5rem}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.8rem;letter-spacing:.35em;margin-right:-.35em}
+.logo-sub{font-family:'Oswald',sans-serif;font-weight:200;font-size:.5rem;letter-spacing:.5em;text-transform:uppercase;color:var(--dim);margin-top:.5rem}
+.header-line{width:30px;height:1px;background:var(--gold);margin:1.2rem auto 0;opacity:.4}
+.doc-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;letter-spacing:.05em;margin-top:1.2rem}
+.doc-sub{font-family:'Space Mono',monospace;font-size:.38rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-top:.5rem}
+.section-label{font-family:'Space Mono',monospace;font-size:.42rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:.6;margin-bottom:.3rem}
+.section-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:.04em;margin-bottom:.4rem}
+.section-desc{font-size:.75rem;color:var(--dim);line-height:1.7;margin-bottom:.5rem}
+.tbl{width:100%;margin-top:1rem;border-collapse:collapse}
+.tbl th{font-family:'Space Mono',monospace;font-size:.4rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);text-align:left;padding:.6rem 0;border-bottom:1px solid var(--dim2);font-weight:400}
+.tbl th:last-child{text-align:right}
+.tbl td{font-size:.78rem;padding:.55rem 0;border-bottom:1px solid var(--dim3);color:rgba(255,255,255,.7);vertical-align:top}
+.tbl td:last-child{text-align:right;font-family:'Space Mono',monospace;font-size:.72rem}
+.tbl tr.highlight td{color:var(--fg);font-weight:500}
+.tbl tr.gold-row td{color:var(--gold);font-weight:500}
+.tbl tr.green-row td{color:var(--green);font-weight:500}
+.tbl tr.dim-row td{color:rgba(255,255,255,.25);font-size:.7rem;border-bottom:none}
+.tbl tr.spacer td{border:none;padding:.3rem 0}
+.tbl tr.section-break td{border-bottom:1px solid var(--dim2);padding-top:1rem;font-family:'Space Mono',monospace;font-size:.4rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:1.5rem}
+.metric{border:1px solid var(--dim2);padding:1rem 1.2rem}
+.metric.gold-metric{border-color:var(--gold-border);background:var(--gold-dim)}
+.metric.green-metric{border-color:var(--green-border);background:var(--green-dim)}
+.metric-label{font-family:'Space Mono',monospace;font-size:.38rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-bottom:.4rem}
+.metric-value{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:.02em}
+.metric.gold-metric .metric-value{color:var(--gold)}
+.metric.green-metric .metric-value{color:var(--green)}
+.metric-note{font-size:.6rem;color:var(--dim);margin-top:.3rem;line-height:1.4}
+.metric-full{grid-column:1/-1}
+.bottom-line{border:1px solid var(--green-border);background:var(--green-dim);padding:1.5rem 1.8rem;margin-top:1.5rem}
+.bottom-line .bl-label{font-family:'Space Mono',monospace;font-size:.42rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin-bottom:.6rem}
+.bottom-line .bl-text{font-size:.78rem;color:rgba(255,255,255,.6);line-height:1.8}
+.bottom-line .bl-text strong{color:var(--fg);font-weight:500}
+.arb-box{border:1px solid var(--gold-border);background:var(--gold-dim);padding:1.5rem 1.8rem;margin-top:1.5rem;position:relative;overflow:hidden}
+.arb-box .arb-label{font-family:'Space Mono',monospace;font-size:.42rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
+.arb-box .arb-text{font-size:.75rem;color:rgba(255,255,255,.55);line-height:1.8}
+.arb-box .arb-text strong{color:var(--fg);font-weight:500}
+.note-box{border:1px solid var(--dim2);background:var(--dim3);padding:1.2rem 1.5rem;margin-top:1.5rem}
+.note-box .note-label{font-family:'Space Mono',monospace;font-size:.38rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-bottom:.5rem}
+.note-box .note-text{font-size:.7rem;color:rgba(255,255,255,.4);line-height:1.7}
+.note-box .note-text strong{color:rgba(255,255,255,.6);font-weight:500}
+.divider{height:1px;background:var(--dim2);margin:2.5rem 0;position:relative}
+.divider::after{content:'◆';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--bg);padding:0 1rem;color:var(--gold);font-size:.6rem;opacity:.3}
+.footer{text-align:center;margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--dim2)}
+.footer p{font-size:.38rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.08)}
+@media(max-width:550px){.page{padding:2rem 1.2rem 3rem}.metrics{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="logo">NYCE X</div>
+  <div class="logo-sub">Premium Capital Network</div>
+  <div class="header-line"></div>
+  <div class="doc-title">TEMPLE — Deal Structure & Underwriting</div>
+  <div class="doc-sub">Student Housing Portfolio · Distressed Acquisition · 105 Suites</div>
+</div>
+
+<!-- NYCE X RAISE -->
+<div class="section-label">NYCE X Capital Raise</div>
+<div class="section-title">$1.25M Raise — Platform Economics</div>
+
+<table class="tbl">
+  <thead><tr><th>Line Item</th><th>Amount</th></tr></thead>
+  <tbody>
+    <tr class="highlight"><td>Gross Capital Raised (NYCE Retail Investors)</td><td>$1,250,000</td></tr>
+    <tr><td>NYCE X Structuring & Origination</td><td>($125,000)</td></tr>
+    <tr><td>Inveniam Tokenization Infrastructure</td><td>($125,000)</td></tr>
+    <tr class="gold-row"><td>Net Capital Deployed to Acquisition</td><td>$1,000,000</td></tr>
+  </tbody>
+</table>
+
+<div class="divider"></div>
+
+<!-- ACQUISITION STACK -->
+<div class="section-label">Acquisition Capital Stack</div>
+<div class="section-title">$3M Acquisition at 55% Below Appraised Value</div>
+
+<table class="tbl">
+  <thead><tr><th>Source</th><th>Amount</th></tr></thead>
+  <tbody>
+    <tr><td>NYCE Retail Raise (Equity)</td><td>$1,000,000</td></tr>
+    <tr><td>Debt Financing</td><td>$2,000,000</td></tr>
+    <tr class="highlight"><td>Total Acquisition Capital</td><td>$3,000,000</td></tr>
+    <tr class="spacer"><td></td><td></td></tr>
+    <tr class="dim-row"><td>$1M Developer Fees Waived at Close — additional cushion</td><td></td></tr>
+  </tbody>
+</table>
+
+<table class="tbl" style="margin-top:1.5rem;">
+  <thead><tr><th>Asset Valuation</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Acquisition Price</td><td>$3,000,000</td></tr>
+    <tr><td>Appraised Value (As-Is)</td><td>$6,700,000</td></tr>
+    <tr class="green-row"><td>Day-One Equity Capture</td><td>$3,700,000</td></tr>
+    <tr class="dim-row"><td>Discount to Appraised Value</td><td>55%</td></tr>
+  </tbody>
+</table>
+
+<div class="divider"></div>
+
+<!-- STABILIZED NOI -->
+<div class="section-label">Stabilized Scenario</div>
+<div class="section-title">Phases 1 + 2 + 3 — 105 Suites Completed</div>
+<div class="section-desc">Construction completion and stabilization target: 36 months. Lynd Group (50/50 JV, signed LOI) funds and manages construction. Recapitalization or sale at stabilization.</div>
+
+<table class="tbl">
+  <thead><tr><th>Phase</th><th>Revenue</th></tr></thead>
+  <tbody>
+    <tr class="section-break"><td colspan="2">Gross Revenue (Stabilized Annual)</td></tr>
+    <tr><td>Phase 1 — 17 suites (built, cash-flowing)</td><td>$168,000</td></tr>
+    <tr><td>Phase 2 — 32 doors (NNN master lease @ $1,500/door)</td><td>$576,000</td></tr>
+    <tr><td>Phase 3 — 56 suites + commercial (est.)</td><td>$840,000</td></tr>
+    <tr class="highlight"><td>Total Stabilized Gross Revenue</td><td>$1,584,000</td></tr>
+    <tr class="section-break"><td colspan="2">Net Operating Income</td></tr>
+    <tr><td>Phase 1 NOI (60% margin)</td><td>$101,000</td></tr>
+    <tr><td>Phase 2 NOI (95% margin — NNN lease)</td><td>$547,000</td></tr>
+    <tr><td>Phase 3 NOI (60% margin)</td><td>$504,000</td></tr>
+    <tr class="green-row"><td>Total Stabilized NOI</td><td>$1,152,000</td></tr>
+    <tr class="dim-row"><td>Blended margin: 73% (NNN on Phase 2 lifts efficiency)</td><td></td></tr>
+  </tbody>
+</table>
+
+<table class="tbl" style="margin-top:1.5rem;">
+  <thead><tr><th>Stabilized Valuation</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>At 6.5% Cap Rate</td><td>$17,700,000</td></tr>
+    <tr><td>At 6.0% Cap Rate</td><td>$19,200,000</td></tr>
+    <tr class="green-row"><td>Stabilized Value Range</td><td>$17.7M – $19.2M</td></tr>
+  </tbody>
+</table>
+
+<div class="divider"></div>
+
+<!-- WATERFALL & IRR -->
+<div class="section-label">Investor Returns</div>
+<div class="section-title">Waterfall — 8% Pref / 70-30 Carry</div>
+<div class="section-desc">NYCE retail investors receive an 8% preferred return. Profits above the pref are split 70% to investors, 30% to sponsors (NYCE X + Lynd via 50/50 JV).</div>
+
+<table class="tbl">
+  <thead><tr><th>Line Item</th><th>Amount</th></tr></thead>
+  <tbody>
+    <tr class="section-break"><td colspan="2">Total Capitalization</td></tr>
+    <tr><td>NYCE Retail Equity</td><td>$1,000,000</td></tr>
+    <tr><td>Acquisition Bridge</td><td>$2,000,000</td></tr>
+    <tr><td>Lynd Construction Capital (JV)</td><td>$7,500,000</td></tr>
+    <tr class="highlight"><td>Total Capital In</td><td>$10,500,000</td></tr>
+    <tr class="section-break"><td colspan="2">Financing Costs (36-Month Hold)</td></tr>
+    <tr><td>Acquisition Bridge Interest (8%, 36 mo.)</td><td>$480,000</td></tr>
+    <tr><td>Construction Financing Interest (9%, 36 mo.)</td><td>$2,000,000</td></tr>
+    <tr class="highlight"><td>Total Financing Costs</td><td>$2,480,000</td></tr>
+    <tr class="section-break"><td colspan="2">Exit — Refi/Sale at 36 Months (Conservative 6.5% Cap)</td></tr>
+    <tr class="highlight"><td>Stabilized Value</td><td>$17,700,000</td></tr>
+    <tr><td>Less: Acquisition Bridge Payoff + Interest</td><td>($2,480,000)</td></tr>
+    <tr><td>Less: Construction Financing Payoff + Interest</td><td>($9,500,000)</td></tr>
+    <tr class="green-row"><td>Net Equity to Distribute</td><td>$5,720,000</td></tr>
+    <tr class="spacer"><td></td><td></td></tr>
+    <tr class="dim-row"><td>50% to NYCE X side per JV agreement</td><td></td></tr>
+    <tr class="highlight"><td>NYCE X Side Equity</td><td>$2,860,000</td></tr>
+    <tr class="section-break"><td colspan="2">Waterfall — NYCE X Side</td></tr>
+    <tr><td>Return of Capital (NYCE Retail Investors)</td><td>$1,000,000</td></tr>
+    <tr><td>8% Preferred Return (Cumulative, 36 months)</td><td>$240,000</td></tr>
+    <tr class="dim-row"><td>Subtotal to Investors (Capital + Pref)</td><td>$1,240,000</td></tr>
+    <tr class="spacer"><td></td><td></td></tr>
+    <tr><td>Remaining Profit Above Pref</td><td>$1,620,000</td></tr>
+    <tr><td>70% to NYCE Retail Investors</td><td>$1,134,000</td></tr>
+    <tr><td>30% Carry to Sponsors (NYCE X + Lynd)</td><td>$486,000</td></tr>
+    <tr class="spacer"><td></td><td></td></tr>
+    <tr class="green-row"><td>Total to NYCE Retail Investors</td><td>$2,374,000</td></tr>
+    <tr class="gold-row"><td>Total to Sponsors (Carry)</td><td>$486,000</td></tr>
+  </tbody>
+</table>
+
+<div class="metrics" style="margin-top:1.5rem;">
+  <div class="metric green-metric">
+    <div class="metric-label">Investor Return at $100</div>
+    <div class="metric-value">$237</div>
+    <div class="metric-note">2.37x multiple · 36-month hold</div>
+  </div>
+  <div class="metric green-metric">
+    <div class="metric-label">Investor IRR</div>
+    <div class="metric-value">33%</div>
+    <div class="metric-note">Conservative · 6.5% cap · 8% bridge · 9% construction</div>
+  </div>
+  <div class="metric gold-metric">
+    <div class="metric-label">Platform Fee</div>
+    <div class="metric-value">$250K</div>
+    <div class="metric-note">Structuring & tokenization fee</div>
+  </div>
+  <div class="metric gold-metric">
+    <div class="metric-label">Sponsor Carry</div>
+    <div class="metric-value">$486K</div>
+    <div class="metric-note">30% above 8% pref · split via 50/50 JV</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- NYCE vs NYCE X -->
+<div class="section-label">Platform Architecture</div>
+<div class="section-title">NYCE vs. NYCE X — Roles</div>
+
+<table class="tbl">
+  <thead><tr><th>Entity</th><th>Role</th></tr></thead>
+  <tbody>
+    <tr class="gold-row"><td>NYCE X</td><td>Sponsor · Underwriter · Structuring</td></tr>
+    <tr class="dim-row"><td>Sources deal, structures securities, manages raise, collects underwriting fee and carry</td><td></td></tr>
+    <tr class="spacer"><td></td><td></td></tr>
+    <tr class="highlight"><td>NYCE</td><td>Retail Distribution · Investor Base</td></tr>
+    <tr class="dim-row"><td>2.5M+ members invest via tokenized securities at $100 minimum</td><td></td></tr>
+    <tr class="spacer"><td></td><td></td></tr>
+    <tr><td>Lynd Group</td><td>JV Partner · Construction Manager</td></tr>
+    <tr class="dim-row"><td>50/50 JV · Funds construction · $2.9B track record · 23K+ units</td><td></td></tr>
+  </tbody>
+</table>
+
+<!-- SECONDARY LIQUIDITY -->
+<div class="arb-box" style="margin-top:1.5rem;">
+  <div class="arb-label">◆ Secondary Liquidity</div>
+  <div class="arb-text">
+    NYCE retail investors who want to exit before the 36-month refi/sale event can sell their tokenized position on the <strong>NYCE secondary market</strong> — backed by the same 2.5M+ member network that filled the primary raise. Traditional private RE investors have <strong>zero exit options</strong> before the fund lifecycle ends. NYCE token holders have a live marketplace of retail traders from day one.
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- DE-RISK -->
+<div class="note-box">
+  <div class="note-label">De-Risk Factors</div>
+  <div class="note-text">
+    <strong>Phase 1:</strong> Built and cash-flowing ($168K/yr gross revenue)<br>
+    <strong>Phase 2:</strong> 55% complete · executed NNN master lease ($576K/yr guaranteed)<br>
+    <strong>Phase 3:</strong> Fully entitled · PA State Senator letter of support on file<br>
+    <strong>JV Partner:</strong> Lynd Group — $2.9B acquisitions, 23,000+ units, signed LOI<br>
+    <strong>Sponsor:</strong> $4.2M personally guaranteed in the project<br>
+    <strong>$1M dev fees waived at close</strong> — additional cushion to the capital stack<br>
+    <strong>Location:</strong> Directly across from Temple University football training facility, within Temple's official Patrol Boundary
+  </div>
+</div>
+
+<!-- BOTTOM LINE -->
+<div class="bottom-line" style="margin-top:1.5rem;">
+  <div class="bl-label">The Bottom Line</div>
+  <div class="bl-text">
+    <strong>NYCE X</strong> underwrites and structures the deal, collecting a <strong>$250K platform fee</strong>. <strong>NYCE</strong> retail investors fill the <strong>$1.25M raise</strong> at $100 minimum, deploying <strong>$1M</strong> to acquire a 105-suite student housing portfolio at <strong>55% below appraised value</strong>. Lynd Group funds construction completion via a 50/50 JV. After <strong>8% bridge and 9% construction financing</strong>, the conservative scenario returns <strong>2.37x to investors ($237 on every $100)</strong> at a <strong>33% IRR</strong> over 36 months, after an 8% pref and 70/30 carry split. NYCE's secondary market provides token holders with liquidity optionality unavailable in traditional private real estate.
+  </div>
+</div>
+
+<div class="footer" style="margin-top:2.5rem;">
+  <p>NYCE X — Premium Capital Network © 2026</p>
+  <p style="margin-top:.4rem;">Confidential · For Authorized Recipients Only</p>
+</div>
+
+</div>
+</body>
+</html>
